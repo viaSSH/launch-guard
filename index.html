@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="LaunchGuard — 출시·이관 직전 기술·보안·정책·롤백 구멍을 점검하는 출시 전 검문소 체크리스트.">
+  <meta name="theme-color" content="#F3F5F9">
+  <title>LaunchGuard — 출시 전 검문소</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5-4.1-1.3-7-5.1-7-9.5V6l7-3z"/>
+          <path d="M8.8 12.2l2.1 2.1 4.3-4.5"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>LaunchGuard</h1>
+        <p>출시 전 검문소 — 출시·이관 직전 필수 점검</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="프리셋과 옵션">
+        <div class="block">
+          <div class="block-head">
+            <h2>프리셋</h2>
+            <span class="block-hint">상황을 고르면 체크리스트가 바뀝니다</span>
+          </div>
+          <div id="preset-group" class="preset-group" role="group" aria-label="프리셋 선택"></div>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <h2>옵션</h2>
+            <span class="block-hint">해당되면 켜세요 — 필수 항목이 추가됩니다</span>
+          </div>
+          <div id="toggle-group" class="toggle-group" aria-label="위험 옵션"></div>
+        </div>
+      </section>
+
+      <section id="status-panel" class="status-panel" data-verdict="HOLD" aria-label="출시 판정">
+        <div class="status-top">
+          <div class="verdict-wrap">
+            <span id="verdict-badge" class="verdict-badge">HOLD</span>
+            <div class="verdict-text">
+              <strong id="verdict-title">출시 보류</strong>
+              <span id="verdict-detail">불러오는 중…</span>
+            </div>
+          </div>
+          <div class="progress-num">
+            <strong id="progress-pct">0%</strong>
+            <span id="progress-count">0/0</span>
+          </div>
+        </div>
+        <div class="status-bottom">
+          <div class="progress-track" id="progressbar" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="status-counts" class="status-counts">필수 0/0 · 권장 0/0</span>
+        </div>
+      </section>
+
+      <div class="filter-row" id="filter-group" role="group" aria-label="필터">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="required" aria-pressed="false">필수만</button>
+        <button type="button" class="chip" data-filter="todo" aria-pressed="false">미완료만</button>
+      </div>
+
+      <section id="checklist" class="checklist" aria-label="단계별 체크리스트" aria-live="polite">
+        <p class="loading">체크리스트를 불러오는 중…</p>
+      </section>
+
+      <section class="panel rollback" aria-labelledby="rollback-title">
+        <div class="section-head">
+          <h2 id="rollback-title">롤백 기준표</h2>
+          <p class="section-sub">아래 신호가 기준을 넘으면 지체 없이 대응으로 전환합니다.</p>
+        </div>
+        <table class="rb-table">
+          <thead>
+            <tr>
+              <th scope="col">신호</th>
+              <th scope="col">기준</th>
+              <th scope="col">대응</th>
+            </tr>
+          </thead>
+          <tbody id="rollback-body"></tbody>
+        </table>
+      </section>
+
+      <section class="actions" aria-labelledby="actions-title">
+        <h2 id="actions-title" class="section-title">내보내기</h2>
+        <div class="action-grid">
+          <button id="btn-share" class="btn" type="button">공유 URL 복사</button>
+          <button id="btn-md" class="btn btn-primary" type="button">Markdown 복사</button>
+          <button id="btn-download" class="btn" type="button">.md 다운로드</button>
+          <button id="btn-rb" class="btn" type="button">롤백 기준표 복사</button>
+          <button id="btn-reset" class="btn btn-danger btn-wide" type="button">초기화</button>
+        </div>
+      </section>
+
+      <footer class="site-foot">
+        <button id="btn-upsell" class="upsell-link" type="button">
+          유료 런북 PDF · 팀 템플릿 <span class="upsell-tag">준비 중</span>
+        </button>
+        <div class="ad-slot" role="complementary" aria-label="광고·제휴 자리">
+          <span>광고 · 제휴 자리</span>
+        </div>
+        <p class="foot-note">로그인 없이 쓰는 정적 웹앱이에요. 체크 상태는 이 브라우저(localStorage)에만 저장됩니다.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-reset" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title" aria-describedby="modal-reset-desc">
+      <h2 id="modal-reset-title">초기화할까요?</h2>
+      <p id="modal-reset-desc">체크 상태·토글·프리셋이 기본값으로 돌아가고, 이 브라우저에 저장된 상태도 지워집니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="reset-cancel">취소</button>
+        <button type="button" class="btn btn-danger-solid" id="reset-confirm">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-upsell" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-upsell-title">
+      <span class="modal-kicker">준비 중</span>
+      <h2 id="modal-upsell-title">유료 런북 PDF · 팀 템플릿</h2>
+      <p>출시 전 점검 항목과 롤백 기준표를 팀에서 함께 쓰는 PDF 런북·템플릿으로 묶어 제공할 예정이에요. 지금은 아래 체크리스트와 Markdown 내보내기를 무료로 쓰실 수 있어요.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="upsell-close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
