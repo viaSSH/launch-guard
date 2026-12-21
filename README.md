@@ -3,8 +3,8 @@
 출시·이관 직전에 빠뜨리기 쉬운 기술·보안·정책·롤백 구멍을 점검하는 **한 페이지 체크리스트 웹앱(MVP)**.
 로그인·서버·외부 요청 없이 정적 파일만으로 동작한다.
 
-- 저장소: [`viaSSH/launch-guard`](https://github.com/viaSSH/launch-guard) (비공개)
-- 라이브 데모(정적 호스팅): 추후 연결 예정
+- 저장소: [`viaSSH/launch-guard`](https://github.com/viaSSH/launch-guard) (공개)
+- 라이브 데모: [viassh.github.io/launch-guard](https://viassh.github.io/launch-guard/)
 
 ## 핵심 기능
 
